@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — Gerenciador de Tarefas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">TF</span>
+        <span class="logo-text">TaskFlow</span>
+      </div>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="#dashboard" class="menu-link">Dashboard</a>
+        <a href="#cadastro" class="menu-link">Nova tarefa</a>
+        <a href="#quadro" class="menu-link">Quadro Kanban</a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button type="button" id="btn-tema" class="btn btn-ghost">Modo escuro</button>
+        <button type="button" id="btn-exportar" class="btn btn-ghost">Exportar JSON</button>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="content">
+
+      <header class="topbar">
+        <div>
+          <h1>Suas tarefas</h1>
+          <p id="data-hoje" class="subtitle"></p>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="stats" aria-label="Indicadores">
+        <article class="stat stat-total">
+          <span class="stat-label">Total de tarefas</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </article>
+        <article class="stat stat-pendente">
+          <span class="stat-label">Pendentes</span>
+          <strong id="stat-pendente" class="stat-value">0</strong>
+        </article>
+        <article class="stat stat-andamento">
+          <span class="stat-label">Em andamento</span>
+          <strong id="stat-andamento" class="stat-value">0</strong>
+        </article>
+        <article class="stat stat-concluida">
+          <span class="stat-label">Concluídas</span>
+          <strong id="stat-concluida" class="stat-value">0</strong>
+        </article>
+      </section>
+
+      <!-- CADASTRO -->
+      <section id="cadastro" class="panel">
+        <h2 id="form-titulo">Nova tarefa</h2>
+
+        <form id="form-tarefa" novalidate>
+          <input type="hidden" id="tarefa-id">
+
+          <div class="field field-wide">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" maxlength="80" placeholder="Ex.: Estudar para a prova de JavaScript" required>
+          </div>
+
+          <div class="field field-wide">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" rows="3" maxlength="300" placeholder="Detalhes da tarefa (opcional)"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="prioridade">Prioridade</label>
+            <select id="prioridade">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="prazo">Prazo</label>
+            <input type="date" id="prazo" required>
+          </div>
+
+          <p id="form-erro" class="form-erro" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-salvar" class="btn btn-primary">Adicionar tarefa</button>
+            <button type="button" id="btn-cancelar" class="btn btn-ghost" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PESQUISA E FILTROS -->
+      <section class="panel filters" aria-label="Pesquisa e filtros">
+        <div class="field">
+          <label for="busca">Pesquisar pelo título</label>
+          <input type="search" id="busca" placeholder="Digite para buscar">
+        </div>
+        <div class="field">
+          <label for="filtro-prioridade">Prioridade</label>
+          <select id="filtro-prioridade">
+            <option value="todas">Todas</option>
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-status">Status</label>
+          <select id="filtro-status">
+            <option value="todos">Todos</option>
+            <option value="pendente">A Fazer</option>
+            <option value="andamento">Em Andamento</option>
+            <option value="concluida">Concluídas</option>
+          </select>
+        </div>
+        <button type="button" id="btn-limpar" class="btn btn-ghost">Limpar filtros</button>
+      </section>
+
+      <!-- KANBAN -->
+      <section id="quadro" class="board" aria-label="Quadro Kanban">
+        <div class="column col-pendente" data-status="pendente">
+          <h3 class="col-title">A Fazer <span class="col-count" id="count-pendente">0</span></h3>
+          <div class="col-list" id="lista-pendente"></div>
+        </div>
+        <div class="column col-andamento" data-status="andamento">
+          <h3 class="col-title">Em Andamento <span class="col-count" id="count-andamento">0</span></h3>
+          <div class="col-list" id="lista-andamento"></div>
+        </div>
+        <div class="column col-concluida" data-status="concluida">
+          <h3 class="col-title">Concluídas <span class="col-count" id="count-concluida">0</span></h3>
+          <div class="col-list" id="lista-concluida"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
